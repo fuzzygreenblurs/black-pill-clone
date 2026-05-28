@@ -1,0 +1,14 @@
+# KiCad auto-backups and autosaves
+*-backups/
+_autosave-*
+\#auto_saved_files\#
+
+# KiCad lock files
+*.lck
+~*.lck
+
+# KiCad caches
+fp-info-cache
+
+# macOS
+.DS_Store
