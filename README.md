@@ -1,12 +1,21 @@
 # STM32 Black Pill Clone
 
-A from-scratch clone of the popular STM32 "Black Pill" development board, designed end-to-end in KiCad. Built following [Phil's Lab's KiCad tutorial](https://www.youtube.com/watch?v=C7-8nUU6e3E) as a structured run through the full PCB workflow: schematic capture, footprint assignment, two-layer layout, routing, DRC, and manufacturing file generation.
+A from-scratch clone of the popular STM32 "Black Pill" development board, designed end-to-end in KiCad. Built following [Phil's Lab's KiCad tutorial](https://www.youtube.com/watch?v=aVUqaB0IMh4) as a structured run through the full PCB workflow: schematic capture, footprint assignment, two-layer layout, routing, DRC, and manufacturing file generation.
 
 A longer writeup lives on my [blog](https://fuzzygreenblurs.github.io/projects/black-pill-clone/).
 
 ## Overview
 
-The board breaks out an **STM32F103C8T6** microcontroller with the peripherals needed to bring it up on a breadboard: USB-B Micro for power and communication, a 4-pin SWD header for programming and debugging, and 4-pin headers for UART and I²C. It runs off 5 V supplied over USB and regulates down to 3.3 V on-board via an AMS1117-3.3 LDO. A 16 MHz HSE crystal provides the timing reference, and a BOOT0 slide switch selects between running flashed firmware and the internal bootloader.
+The board breaks out an **STM32F103C8T6** microcontroller with the peripherals needed to bring it up on a breadboard:
+
+- **MCU:** STM32F103C8T6 (ARM Cortex-M3, 72 MHz)
+- **Power:** 5 V over USB, regulated to 3.3 V on-board via an AMS1117-3.3 LDO
+- **Clock:** 16 MHz HSE crystal with 10 pF load capacitors
+- **USB:** USB-B Micro for power and communication (with a 1.5 kΩ pull-up on D+ per ST AN4879)
+- **Programming:** 4-pin SWD header (3.3 V, SWDIO, SWDCLK, GND)
+- **Peripherals:** 4-pin UART and I²C headers (1.5 kΩ pull-ups on SDA / SCL)
+- **Boot select:** SPDT slide switch to choose between flashed firmware (RUN) and the internal bootloader (BLDR)
+- **Mechanical:** four M2 mounting holes
 
 ## Schematic
 
